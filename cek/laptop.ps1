@@ -347,6 +347,7 @@ Write-Host ""
 Write-Host "Cek fisik sendiri: engsel, bodi retak/penyok, sekrup bawah (bekas bongkar), port USB/HDMI, colokan charger, touchpad, nomor seri di stiker." -ForegroundColor White
 $teks = "=== HASIL CEK LAPTOP $(Get-Date -Format 'dd MMM yyyy HH:mm') ===" + "`n" + ($laporan -join "`n")
 try { Set-Clipboard -Value $teks; Write-Host "Hasil lengkap TERSALIN ke clipboard. Atau foto layar ini (gulir ke atas untuk semua bagian)." -ForegroundColor Cyan } catch { }
+try { $f = Join-Path ([Environment]::GetFolderPath('Desktop')) 'HASIL-CEK-LAPTOP.txt'; Set-Content -Path $f -Value $teks -Encoding UTF8; Write-Host "Hasil juga disimpan di Desktop: HASIL-CEK-LAPTOP.txt (kirim file ini lewat WA)." -ForegroundColor Cyan } catch { }
 if ((Read-Host "Hapus jejak tes (riwayat perintah & clipboard) dari laptop ini? y/n") -match '^[yY]') {
     Remove-Item (Get-PSReadLineOption).HistorySavePath -ErrorAction SilentlyContinue
     try { Set-Clipboard -Value ' ' } catch { }

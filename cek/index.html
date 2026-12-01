@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cek laptop</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.55;color:#111}
+h1{font-size:22px}ol li{margin-bottom:12px}
+code{display:block;background:#111;color:#fff;padding:12px;border-radius:8px;font-size:14px;word-break:break-all}
+button{margin-top:8px;padding:10px 16px;font-size:15px;border:0;border-radius:8px;background:#111;color:#fff}
+.catatan{background:#fff6d6;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>Cek kondisi laptop (±10 menit)</h1>
+<p class="catatan"><b>JANGAN tekan 구매확정 (konfirmasi beli) di Joongna</b> sebelum hasil cek ini dikirim dan dinyatakan aman.</p>
+<ol>
+<li>Rekam video saat membuka paket, dari kardus masih tertutup sampai laptop menyala.</li>
+<li>Colok charger, sambungkan Wi-Fi.</li>
+<li>Klik kanan tombol <b>Start</b> (logo Windows) → pilih <b>Terminal (Admin)</b> atau <b>Windows PowerShell (Admin)</b> → klik <b>Yes</b>.</li>
+<li>Salin perintah ini, tempel di jendela itu (klik kanan = tempel), lalu tekan <b>Enter</b>:
+<code id="p">irm https://saranaisa09.github.io/supply-xs/cek/laptop.ps1 | iex</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p').innerText);this.innerText='Tersalin ✓'">Salin perintah</button></li>
+<li>Ikuti petunjuk di layar. Saat tes beban, jendela ikan (aquarium) akan muncul — biarkan sampai selesai. Tes layar/keyboard/kamera boleh dijawab <b>y</b>.</li>
+<li>Pertanyaan terakhir <i>"Hapus jejak tes?"</i> → jawab <b>n</b>.</li>
+<li>Kirim file <b>HASIL-CEK-LAPTOP.txt</b> di Desktop lewat WA (atau tempel teksnya, sudah tersalin otomatis).</li>
+<li>Foto juga: stiker nomor seri di bawah laptop, engsel, sudut bodi, dan layar saat menyala.</li>
+</ol>
+<p>Skrip ini hanya <b>membaca &amp; menguji</b>: tidak mengubah setelan, tidak menghapus file, tidak mengirim data ke mana pun.</p>
+<p>Laptop belum ada Windows-nya (dijual tanpa OS)? Kabari dulu, jangan konfirmasi beli.</p>
+</body>
+</html>
