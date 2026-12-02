@@ -30,5 +30,18 @@ button{margin-top:8px;padding:10px 16px;font-size:15px;border:0;border-radius:8p
 </ol>
 <p>Skrip ini hanya <b>membaca &amp; menguji</b>: tidak mengubah setelan, tidak menghapus file, tidak mengirim data ke mana pun.</p>
 <p>Laptop belum ada Windows-nya (dijual tanpa OS)? Kabari dulu, jangan konfirmasi beli.</p>
+
+<h1 style="margin-top:36px">Langkah 2 — Install ulang Windows (SETELAH dibayar)</h1>
+<p class="catatan"><b>JANGAN dijalankan saat COD / sebelum laptop resmi milikmu.</b> Langkah ini MENGHAPUS SEMUA isi laptop (data pemilik lama). Lisensi Windows aktif lagi otomatis setelah selesai.</p>
+<ol>
+<li>Pastikan laptop sudah kamu bayar, charger tercolok, Wi-Fi tersambung, dan file pentingmu (kalau ada) sudah disalin.</li>
+<li>Klik kanan <b>Start</b> → <b>Terminal (Admin)</b> → <b>Yes</b>, tempel perintah ini lalu <b>Enter</b>:
+<code id="r">systemreset -factoryreset</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('r').innerText);this.innerText='Tersalin ✓'">Salin perintah</button></li>
+<li>Muncul menu biru Windows → pilih <b>Remove everything</b> (Hapus semuanya) → <b>Cloud download</b> → <b>Change settings</b>: nyalakan <b>Clean data</b> → <b>Next</b> → <b>Reset</b>.</li>
+<li>Tunggu ±45–90 menit (laptop menyala ulang beberapa kali, biarkan).</li>
+<li>Setelah selesai, buat akun baru dengan <b>akun Microsoft milikmu sendiri</b>.</li>
+</ol>
+<p>Perintah tidak jalan? Buka <b>Settings → System → Recovery → Reset this PC</b> — hasilnya sama.</p>
 </body>
 </html>
