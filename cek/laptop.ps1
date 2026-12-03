@@ -331,6 +331,50 @@ if ((Read-Host "Tes speaker & kamera? y/n") -match '^[yY]') {
     Tulis 'Kamera (tes)' $(if ($hasil -match '^[yY]') { 'berfungsi' } else { 'bermasalah' }) $(if ($hasil -match '^[yY]') { 'OK' } else { 'CEK' })
 }
 
+# ---------------- 11. AKUN & LISENSI WINDOWS ----------------
+# Menjawab: Windows bisa dipindah ke akun pembeli tanpa install ulang, atau sebaiknya install ulang?
+Bagian "11. AKUN, LISENSI & KEAMANAN WINDOWS (bisa dipindah ke akunmu?)"
+$perluUlang = New-Object System.Collections.Generic.List[string]
+$desk = "$($lic.Description)"
+$kunciBios = "$((Get-CimInstance SoftwareLicensingService).OA3xOriginalProductKey)"
+if ($kunciBios) { Tulis 'Kunci Windows di BIOS' 'ADA (lisensi pabrik, aktif lagi otomatis setelah install ulang)' 'OK' }
+else { Tulis 'Kunci Windows di BIOS' 'tidak ada (laptop dijual tanpa Windows / FreeDOS)' 'INFO' }
+if ($lic) {
+    if ($desk -match 'VOLUME_KMSCLIENT') { Tulis 'Jenis lisensi' 'KMS = aktivator bajakan, hilang setelah install ulang' 'CEK'; $perluUlang.Add('lisensi KMS bajakan') }
+    elseif ($desk -match 'RETAIL') { Tulis 'Jenis lisensi' 'Retail (kunci/lisensi digital asli) - minta kunci 25 karakternya ke penjual bila ada' 'OK' }
+    elseif ($desk -match 'OEM') { Tulis 'Jenis lisensi' 'OEM (lisensi pabrik/digital, menempel di laptop)' 'OK' }
+    else { Tulis 'Jenis lisensi' ($desk -replace '^[^,]*,\s*', '') 'INFO' }
+}
+try {
+    $akun = @(Get-LocalUser | Where-Object { $_.Enabled })
+    foreach ($u in $akun) {
+        $jenis = if ("$($u.PrincipalSource)" -eq 'MicrosoftAccount') { 'akun Microsoft (email)' } else { 'akun lokal' }
+        Tulis 'Akun Windows aktif' ("{0} - {1}" -f $u.Name, $jenis) 'INFO'
+    }
+    Tulis 'Jumlah akun aktif' ("{0}  <- akun penjual dihapus setelah kamu membuat akunmu sendiri" -f $akun.Count) 'INFO'
+} catch { Tulis 'Akun Windows' 'tidak bisa dibaca' 'INFO' }
+$blv = $null; if ($admin) { try { $blv = Get-BitLockerVolume -MountPoint $env:SystemDrive -ErrorAction Stop } catch { } }
+if ($blv) {
+    if ("$($blv.ProtectionStatus)" -eq 'On' -or "$($blv.VolumeStatus)" -match 'Encrypt') {
+        Tulis 'Enkripsi disk (BitLocker)' 'MENYALA - kunci pemulihan mungkin di akun penjual: matikan lalu nyalakan lagi dengan akunmu' 'CEK'
+    } else { Tulis 'Enkripsi disk (BitLocker)' 'mati' 'OK' }
+} elseif (-not $admin) { Tulis 'Enkripsi disk (BitLocker)' 'butuh Admin untuk dicek' 'INFO' }
+$polaRemote = 'AnyDesk|TeamViewer|RustDesk|Chrome Remote|Splashtop|UltraViewer|Parsec|AweSun|ToDesk|Supremo'
+$polaAktivator = 'KMS|Activator|Ratiborus|HEU KMS|MAS_AIO|Microsoft Toolkit'
+$apl = @(Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } | ForEach-Object { $_.DisplayName })
+$remote = @($apl | Where-Object { $_ -match $polaRemote } | Select-Object -Unique)
+$aktivator = @($apl | Where-Object { $_ -match $polaAktivator } | Select-Object -Unique)
+$tugasKms = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -match 'KMS|AutoPico|Activat' } | ForEach-Object { $_.TaskName })
+if ($remote.Count) { Tulis 'Aplikasi kendali jarak jauh' ($remote -join ', ') 'CEK'; $perluUlang.Add('ada aplikasi kendali jarak jauh') }
+else { Tulis 'Aplikasi kendali jarak jauh' 'tidak ada' 'OK' }
+if ($aktivator.Count -or $tugasKms.Count) { Tulis 'Aktivator bajakan' ((@($aktivator) + @($tugasKms)) -join ', ') 'CEK'; $perluUlang.Add('ada aktivator bajakan') }
+else { Tulis 'Aktivator bajakan' 'tidak ada' 'OK' }
+if ($perluUlang.Count) {
+    Tulis 'Saran' ("SEBAIKNYA INSTALL ULANG ({0}) - lihat Langkah 2 di halaman cek" -f ($perluUlang -join '; ')) 'CEK'
+} else {
+    Tulis 'Saran' 'Windows bisa dipakai tanpa install ulang: buat akunmu sendiri, hapus akun penjual, scan Defender' 'OK'
+}
+
 # ---------------- KESIMPULAN ----------------
 Bagian "KESIMPULAN"
 if ($skor.merah -gt 0) { $v = "ADA MASALAH SERIUS ($($skor.merah) merah, $($skor.kuning) kuning). Jangan dibeli kecuali harga turun jauh / masalah diperbaiki dulu."; $wv = 'Red' }
